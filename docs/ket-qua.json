@@ -1,0 +1,202 @@
+[
+  {
+    "method": "POST",
+    "path": "bookings",
+    "status": 201,
+    "data": {
+      "roomId": 1,
+      "owner": "Nam",
+      "title": "Kiểm tra ngừng phòng",
+      "date": "2099-12-14",
+      "startTime": "09:00",
+      "endTime": "10:00"
+    },
+    "result": {
+      "ok": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "rooms/1/history",
+    "status": 200,
+    "result": [
+      {
+        "id": 4,
+        "title": "Kiểm tra ngừng phòng",
+        "owner": "Nam",
+        "date": "2099-12-14",
+        "startTime": "09:00",
+        "endTime": "10:00",
+        "cancelledAt": null
+      },
+      {
+        "id": 1,
+        "title": "Họp nhóm tuần",
+        "owner": "Nam",
+        "date": "2026-12-14",
+        "startTime": "09:00",
+        "endTime": "10:00",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "method": "PATCH",
+    "path": "rooms/1/deactivate",
+    "status": 409,
+    "result": {
+      "error": "Phòng còn lịch sắp tới chưa hủy"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "rooms/1/history",
+    "status": 200,
+    "result": [
+      {
+        "id": 4,
+        "title": "Kiểm tra ngừng phòng",
+        "owner": "Nam",
+        "date": "2099-12-14",
+        "startTime": "09:00",
+        "endTime": "10:00",
+        "cancelledAt": null
+      },
+      {
+        "id": 1,
+        "title": "Họp nhóm tuần",
+        "owner": "Nam",
+        "date": "2026-12-14",
+        "startTime": "09:00",
+        "endTime": "10:00",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "rooms",
+    "status": 200,
+    "result": [
+      {
+        "id": 1,
+        "name": "Phòng Sen",
+        "capacity": 6,
+        "status": "active",
+        "deactivated_at": null
+      },
+      {
+        "id": 2,
+        "name": "Phòng Trúc",
+        "capacity": 10,
+        "status": "active",
+        "deactivated_at": null
+      },
+      {
+        "id": 3,
+        "name": "Phòng Mai",
+        "capacity": 20,
+        "status": "active",
+        "deactivated_at": null
+      }
+    ]
+  },
+  {
+    "method": "PATCH",
+    "path": "bookings/4/cancel",
+    "status": 200,
+    "result": {
+      "ok": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "rooms/1/history",
+    "status": 200,
+    "result": [
+      {
+        "id": 4,
+        "title": "Kiểm tra ngừng phòng",
+        "owner": "Nam",
+        "date": "2099-12-14",
+        "startTime": "09:00",
+        "endTime": "10:00",
+        "cancelledAt": "2026-12-23T06:25:58.503Z"
+      },
+      {
+        "id": 1,
+        "title": "Họp nhóm tuần",
+        "owner": "Nam",
+        "date": "2026-12-14",
+        "startTime": "09:00",
+        "endTime": "10:00",
+        "cancelledAt": null
+      }
+    ]
+  },
+  {
+    "method": "PATCH",
+    "path": "rooms/1/deactivate",
+    "status": 200,
+    "result": {
+      "id": 1,
+      "name": "Phòng Sen",
+      "capacity": 6,
+      "status": "inactive",
+      "deactivated_at": "2026-12-23T06:26:02.741Z"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "bookings",
+    "status": 409,
+    "data": {
+      "roomId": 1,
+      "owner": "Nam",
+      "title": "Kiểm tra ngừng phòng",
+      "date": "2099-12-14",
+      "startTime": "11:00",
+      "endTime": "12:00"
+    },
+    "result": {
+      "error": "Phòng đã ngừng sử dụng"
+    }
+  },
+  {
+    "method": "PATCH",
+    "path": "bookings/1/reschedule",
+    "status": 409,
+    "data": {
+      "startTime": "15:00",
+      "endTime": "16:00"
+    },
+    "result": {
+      "error": "Phòng đã ngừng sử dụng"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "rooms/1/history",
+    "status": 200,
+    "result": [
+      {
+        "id": 4,
+        "title": "Kiểm tra ngừng phòng",
+        "owner": "Nam",
+        "date": "2099-12-14",
+        "startTime": "09:00",
+        "endTime": "10:00",
+        "cancelledAt": "2026-12-23T06:25:58.503Z"
+      },
+      {
+        "id": 1,
+        "title": "Họp nhóm tuần",
+        "owner": "Nam",
+        "date": "2026-12-14",
+        "startTime": "09:00",
+        "endTime": "10:00",
+        "cancelledAt": null
+      }
+    ]
+  }
+]
